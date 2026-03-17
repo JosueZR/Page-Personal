@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Josue Robledo – Software Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --panel: #0f1318;
+    --border: #1e2530;
+    --accent: #00f5a0;
+    --accent2: #00b4ff;
+    --accent3: #ff6b6b;
+    --text: #c9d1d9;
+    --muted: #556070;
+    --white: #f0f6fc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  .wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .name-block h1 {
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .name-block h1 span {
+    color: var(--accent);
+    display: inline-block;
+  }
+
+  .name-block .tag {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent2);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .name-block .tag::before {
+    content: '';
+    display: block;
+    width: 8px; height: 8px;
+    background: var(--accent2);
+    border-radius: 50%;
+    animation: blink 1.4s ease infinite;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .contact-links a, .contact-links span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .contact-links a:hover { color: var(--accent); }
+
+  /* ── GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: 1fr; }
+    .contact-links { align-items: flex-start; }
+  }
+
+  /* ── PANEL BASE ── */
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .panel-green::before { background: linear-gradient(90deg, var(--accent), transparent); }
+  .panel-blue::before  { background: linear-gradient(90deg, var(--accent2), transparent); }
+  .panel-red::before   { background: linear-gradient(90deg, var(--accent3), transparent); }
+
+  /* ── SECTION LABEL ── */
+  .sec-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sec-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Profile */
+  .profile-text {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  /* Skills */
+  .skill-chip {
+    display: inline-block;
+    background: rgba(0, 245, 160, 0.07);
+    border: 1px solid rgba(0, 245, 160, 0.2);
+    color: var(--accent);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    margin: 4px 4px 0 0;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .skill-chip:hover {
+    background: rgba(0, 245, 160, 0.15);
+    border-color: var(--accent);
+  }
+
+  .skill-chip.blue {
+    background: rgba(0, 180, 255, 0.07);
+    border-color: rgba(0, 180, 255, 0.2);
+    color: var(--accent2);
+  }
+
+  .skill-chip.blue:hover {
+    background: rgba(0, 180, 255, 0.15);
+    border-color: var(--accent2);
+  }
+
+  /* Education */
+  .edu-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--white);
+    line-height: 1.3;
+  }
+
+  .edu-school {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent2);
+    margin: 4px 0;
+  }
+
+  .edu-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+
+  .edu-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* Reference */
+  .ref-name {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--white);
+  }
+
+  .ref-email {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin-top: 4px;
+    word-break: break-all;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Projects */
+  .project-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+    position: relative;
+    transition: border-color 0.25s, background 0.25s;
+    cursor: default;
+  }
+
+  .project-card:last-child { margin-bottom: 0; }
+
+  .project-card:hover {
+    border-color: rgba(0,245,160,0.3);
+    background: rgba(0,245,160,0.03);
+  }
+
+  .project-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .project-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .project-year {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent3);
+    background: rgba(255,107,107,0.1);
+    border: 1px solid rgba(255,107,107,0.2);
+    border-radius: 4px;
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
+
+  .project-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin: 6px 0 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .project-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .project-bullets li {
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .project-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.7rem;
+    top: 2px;
+  }
+
+  .project-tags {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ptag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.63rem;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: rgba(0,180,255,0.08);
+    border: 1px solid rgba(0,180,255,0.18);
+    color: var(--accent2);
+  }
+
+  /* Participation bar */
+  .participation {
+    margin-top: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+
+  .participation-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 10px;
+  }
+
+  .part-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 7px;
+  }
+
+  .part-row-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text);
+    width: 90px;
+    flex-shrink: 0;
+  }
+
+  .part-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .part-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .part-pct {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.63rem;
+    width: 36px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* Interests */
+  .interest-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .interest-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--text);
+    transition: border-color 0.2s;
+  }
+
+  .interest-item:hover { border-color: rgba(0,245,160,0.25); }
+
+  .interest-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  footer span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+
+  footer .dot {
+    color: var(--accent);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="name-block">
+      <h1>Josue <span>Robledo</span></h1>
+      <div class="tag">Software Engineer · Tijuana, MX</div>
+    </div>
+    <div class="contact-links">
+      <a href="/cdn-cgi/l/email-protection#5e2c313c323b3a31383b2c303f303a316b666b1e39333f3732703d3133"><span class="__cf_email__" data-cfemail="a7d5c8c5cbc2c3c8c1c2d5c9c6c9c3c8929f92e7c0cac6cecb89c4c8ca">[email&#160;protected]</span></a>
+      <span>+52 664 581 2491</span>
+      <a href="https://github.com/JosueZR" target="_blank">github.com/JosueZR</a>
+      <a href="https://linkedin.com/in/josue-fernando-robledo-zuniga" target="_blank">LinkedIn / Josue Robledo</a>
+    </div>
+  </header>
+
+  <!-- GRID -->
+  <div class="grid">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- Profile -->
+      <div class="panel panel-green">
+        <div class="sec-label">Perfil</div>
+        <p class="profile-text">
+          Estudiante de Ingeniería en Software enfocado en Tecnologías Emergentes. 
+          Experiencia con clientes reales diseñando e implementando sistemas web y apps móviles. 
+          Apasionado por el software con impacto social y tecnológico.
+        </p>
+      </div>
+
+      <!-- Education -->
+      <div class="panel panel-blue">
+        <div class="sec-label">Educación</div>
+        <div class="edu-title">Ingeniería en Software<br>Tecnologías Emergentes</div>
+        <div class="edu-school">UABC – Baja California</div>
+        <div class="edu-date">Jul 2023 – Presente &nbsp;·&nbsp; 6.º semestre</div>
+        <p class="edu-desc">Especialización en Sistemas Web y Aplicaciones Móviles.</p>
+      </div>
+
+      <!-- Skills -->
+      <div class="panel panel-green">
+        <div class="sec-label">Lenguajes</div>
+        <div>
+          <span class="skill-chip">Python</span>
+          <span class="skill-chip">Java</span>
+          <span class="skill-chip">Kotlin</span>
+          <span class="skill-chip">JavaScript</span>
+          <span class="skill-chip">PHP</span>
+          <span class="skill-chip">C</span>
+        </div>
+
+        <div class="sec-label" style="margin-top:20px;">Web & Mobile</div>
+        <div>
+          <span class="skill-chip blue">HTML</span>
+          <span class="skill-chip blue">CSS</span>
+          <span class="skill-chip blue">Android Studio</span>
+          <span class="skill-chip blue">PHP Backend</span>
+        </div>
+      </div>
+
+      <!-- Reference -->
+      <div class="panel panel-red">
+        <div class="sec-label">Referencia</div>
+        <div class="ref-name">Dr. José Manuel Muñoz Contreras</div>
+        <div class="ref-email"><a href="jose.muñoz14@uabc.edu.mx" class="__cf_email__" data-cfemail="016b6e72642f6c746f6e7b303541746063622f6465742f6c79">jose.muñoz14@uabc.edu.mx</a></div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- Projects -->
+      <div class="panel panel-green">
+        <div class="sec-label">Proyectos</div>
+
+        <!-- Project 1 -->
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-name">Sistema Web – Centro Deportivo UABC</div>
+            <span class="project-year">2025</span>
+          </div>
+          <div class="project-sub">Proyecto Universitario · Cliente Real</div>
+          <ul class="project-bullets">
+            <li>Desarrollé un sistema web funcional para la gestión del Centro Deportivo UABC.</li>
+            <li>Backend implementado con JavaScript y PHP, con enfoque en funcionalidad y rendimiento.</li>
+            <li>Colaboración directa con el cliente para el levantamiento de requerimientos y validación de entregables.</li>
+            <li>Metodologías de desarrollo ágil para entrega iterativa del sistema.</li>
+          </ul>
+          <div class="project-tags">
+            <span class="ptag">JavaScript</span>
+            <span class="ptag">PHP</span>
+            <span class="ptag">Backend</span>
+            <span class="ptag">Agile</span>
+          </div>
+          <div class="participation">
+            <div class="participation-label">Mi participación</div>
+            <div class="part-row">
+                <span class="part-row-name">Backend</span>
+                <div class="part-bar-bg"><div class="part-bar-fill" style="width:50%; background: var(--accent);"></div></div>
+                <span class="part-pct" style="color:var(--accent);">50%</span>
+            </div>
+            <div class="part-row">
+              <span class="part-row-name">Frontend</span>
+              <div class="part-bar-bg"><div class="part-bar-fill" style="width:15%; background: var(--accent2);"></div></div>
+              <span class="part-pct" style="color:var(--accent2);">15%</span>
+            </div>
+            <div class="part-row">
+              <span class="part-row-name">Análisis</span>
+              <div class="part-bar-bg"><div class="part-bar-fill" style="width:10%; background: var(--accent3);"></div></div>
+              <span class="part-pct" style="color:var(--accent3);">10%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-name">FixNow – App Móvil de Servicios Domésticos</div>
+            <span class="project-year">2026</span>
+          </div>
+          <div class="project-sub">Proyecto Universitario · Android</div>
+          <ul class="project-bullets">
+            <li>Diseñé y desarrollé una app Android tipo Uber para contratación de servicios domésticos.</li>
+            <li>Arquitectura cliente-servidor con lógica de negocio en Java sobre Android Studio.</li>
+            <li>Integración de geolocalización, búsqueda de proveedores y gestión de solicitudes en tiempo real.</li>
+            <li>Gestioné el ciclo completo: análisis, diseño, codificación y pruebas.</li>
+          </ul>
+          <div class="project-tags">
+            <span class="ptag">Java</span>
+            <span class="ptag">Android Studio</span>
+            <span class="ptag">Geolocation</span>
+            <span class="ptag">Cliente-Servidor</span>
+          </div>
+          <div class="participation">
+            <div class="participation-label">Mi participación</div>
+            <div class="part-row">
+              <span class="part-row-name">Backend</span>
+              <div class="part-bar-bg"><div class="part-bar-fill" style="width:60%; background: var(--accent);"></div></div>
+              <span class="part-pct" style="color:var(--accent);">60%</span>
+            </div>
+            <div class="part-row">
+              <span class="part-row-name">Mobile UI</span>
+              <div class="part-bar-bg"><div class="part-bar-fill" style="width:25%; background: var(--accent2);"></div></div>
+              <span class="part-pct" style="color:var(--accent2);">25%</span>
+            </div>
+            <div class="part-row">
+              <span class="part-row-name">Testing</span>
+              <div class="part-bar-bg"><div class="part-bar-fill" style="width:15%; background: var(--accent3);"></div></div>
+              <span class="part-pct" style="color:var(--accent3);">15%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interests -->
+      <div class="panel panel-blue">
+        <div class="sec-label">Áreas de Interés</div>
+        <div class="interest-grid">
+          <div class="interest-item">
+            <span class="interest-icon">🌐</span>
+            <span>Sistemas Web</span>
+          </div>
+          <div class="interest-item">
+            <span class="interest-icon">📱</span>
+            <span>Apps Móviles</span>
+          </div>
+          <div class="interest-item">
+            <span class="interest-icon">🚀</span>
+            <span>Tecnologías Emergentes</span>
+          </div>
+          <div class="interest-item">
+            <span class="interest-icon">🤖</span>
+            <span>Machine Learning</span>
